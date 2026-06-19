@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Double XL Woodworking — Custom Woodworking & Carpentry in Barrie, ON. Expert craftsmanship for custom furniture, cabinets, built-in shelving, and more.">
+    <title>Double XL Woodworking | Custom Carpentry Barrie, ON</title>
+
+    <!-- Google Fonts: Playfair Display + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* ============================================================
+             CSS CUSTOM PROPERTIES (Design Tokens)
+             ============================================================ */
+        :root {
+            /* ---- Brand Colors ---- */
+            --color-amber: #c4863b;
+            --color-amber-light: #d4a358;
+            --color-amber-dark: #a06a2a;
+            --color-amber-glow: rgba(196, 134, 59, 0.25);
+
+            /* ---- Warm Neutrals ---- */
+            --color-cream: #faf6f0;
+            --color-cream-warm: #f5efe4;
+            --color-warm-white: #fefcf8;
+            --color-oat: #ede4d8;
+            --color-sand: #e0d5c5;
+            --color-taupe: #b8a898;
+            --color-clay: #8c7b6b;
+
+            /* ---- Wood Tones ---- */
+            --color-walnut: #5c3d2e;
+            --color-oak: #8b6914;
+            --color-mahogany: #4a2c2a;
+            --color-cherry: #6b2f1a;
+
+            /* ---- Text Colors ---- */
+            --color-text-primary: #2d2218;
+            --color-text-secondary: #5c4f3f;
+            --color-text-muted: #8a7d6f;
+            --color-text-on-dark: #faf6f0;
+            --color-text-on-amber: #fefcf8;
+
+            /* ---- UI Colors ---- */
+            --color-border: #d9cebf;
+            --color-border-light: #e8e0d5;
+            --color-input-bg: #fefcf8;
+            --color-input-border: #d0c5b5;
+            --color-input-focus: #c4863b;
+            --color-success: #5a8f4a;
+            --color-error: #c45b3b;
+
+            /* ---- Shadows (3-layer system) ---- */
+            --shadow-sm: 0 1px 3px rgba(92, 61, 46, 0.06),
+                         0 1px 2px rgba(92, 61, 46, 0.04);
+            --shadow-md: 0 4px 16px rgba(92, 61, 46, 0.08),
+                         0 1px 4px rgba(92, 61, 46, 0.04),
+                         0 0 0 1px rgba(92, 61, 46, 0.02);
+            --shadow-lg: 0 12px 40px rgba(92, 61, 46, 0.12),
+                         0 3px 10px rgba(92, 61, 46, 0.06),
+                         0 0 0 1px rgba(92, 61, 46, 0.03);
+            --shadow-xl: 0 24px 64px rgba(92, 61, 46, 0.16),
+                         0 6px 18px rgba(92, 61, 46, 0.08),
+                         0 0 0 1px rgba(92, 61, 46, 0.04);
+            --shadow-card-hover: 0 18px 48px rgba(92, 61, 46, 0.16),
+                                 0 4px 14px rgba(92, 61, 46, 0.08),
+                                 0 0 0 1px rgba(196, 134, 59, 0.08);
+            --shadow-focus-ring: 0 0 0 3px rgba(196, 134, 59, 0.3);
+
+            /* ---- Typography ---- */
+            --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-md: 1.125rem;
+            --font-size-lg: 1.25rem;
+            --font-size-xl: 1.5rem;
+            --font-size-2xl: 1.875rem;
+            --font-size-3xl: 2.25rem;
+            --font-size-4xl: 3rem;
+            --font-size-5xl: 3.75rem;
+            --font-size-6xl: 4.5rem;
+            --line-height-tight: 1.15;
+            --line-height-snug: 1.35;
+            --line-height-normal: 1.6;
+            --line-height-relaxed: 1.75;
+            --letter-spacing-tight: -0.02em;
+            --letter-spacing-normal: 0;
+            --letter-spacing-wide: 0.05em;
+            --letter-spacing-wider: 0.1em;
+
+            /* ---- Spacing ---- */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+            --space-32: 8rem;
+
+            /* ---- Border Radius ---- */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 9999px;
+
+            /* ---- Layout ---- */
+            --max-width: 1200px;
+            --max-width-narrow: 960px;
+            --nav-height: 80px;
+
+            /* ---- Transitions ---- */
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ============================================================
+             RESET & BASE STYLES
+             ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text-primary);
+            background-color: var(--color-warm-white);
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            background: none;
+        }
+
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        /* ============================================================
+             TYPOGRAPHY
+             ============================================================ */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: var(--line-height-tight);
+            letter-spacing: var(--letter-spacing-tight);
+            color: var(--color-text-primary);
+        }
+
+        h1 {
+            font-size: var(--font-size-6xl);
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-family: var(--font-body);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            letter-spacing: var(--letter-spacing-wider);
+            text-transform: uppercase;
+            color: var(--color-amber);
+            margin-bottom: var(--space-4);
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 2px;
+            background: var(--color-amber);
+            border-radius: 1px;
+        }
+
+        .section-title {
+            margin-bottom: var(--space-6);
+            font-size: var(--font-size-4xl);
+            color: var(--color-text-primary);
+        }
+
+        .section-subtitle {
+            font-size: var(--font-size-md);
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto var(--space-12);
+            line-height: var(--line-height-relaxed);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-amber {
+            color: var(--color-amber);
+        }
+
+        /* ============================================================
+             LAYOUT UTILITIES
+             ============================================================ */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: var(--space-6);
+            padding-right: var(--space-6);
+        }
+
+        .container--narrow {
+            max-width: var(--max-width-narrow);
+        }
+
+        .section {
+            padding-top: var(--space-32);
+            padding-bottom: var(--space-32);
+        }
+
+        .section--cream {
+            background-color: var(--color-cream);
+        }
+
+        .section--warm {
+            background-color: var(--color-cream-warm);
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--space-8);
+        }
+
+        .grid--2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid--3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid--4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex--center {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex--between {
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ============================================================
+             BUTTONS
+             ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            letter-spacing: var(--letter-spacing-normal);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .btn--primary {
+            background-color: var(--color-amber);
+            color: var(--color-text-on-amber);
+            box-shadow: 0 2px 8px rgba(196, 134, 59, 0.3);
+        }
+
+        .btn--primary:hover {
+            background-color: var(--color-amber-dark);
+            box-shadow: 0 4px 16px rgba(196, 134, 59, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn--primary:active {
+            transform: translateY(0);
+        }
+
+        .btn--outline {
+            background-color: transparent;
+            color: var(--color-amber);
+            border: 2px solid var(--color-amber);
+        }
+
+        .btn--outline:hover {
+            background-color: var(--color-amber);
+            color: var(--color-text-on-amber);
+            box-shadow: 0 4px 16px rgba(196, 134, 59, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn--outline-light {
+            background-color: transparent;
+            color: var(--color-text-on-dark);
+            border: 2px solid rgba(250, 246, 240, 0.5);
+        }
+
+        .btn--outline-light:hover {
+            background-color: rgba(250, 246, 240, 0.1);
+            border-color: var(--color-text-on-dark);
+        }
+
+        .btn--lg {
+            padding: var(--space-5) var(--space-10);
+            font-size: var(--font-size-md);
+            border-radius: var(--radius-lg);
+        }
+
+        .btn--sm {
+            padding: var(--space-3) var(--space-6);
+            font-size: var(--font-size-sm);
+            border-radius: var(--radius-sm);
+        }
+
+        /* ============================================================
+             HEADER / NAVIGATION
+             ============================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(254, 252, 248, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--color-border-light);
+            transition: box-shadow var(--transition-base);
+            height: var(--nav-height);
+        }
+
+        .header--scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        .header__logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            font-family: var(--font-heading);
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        .header__logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-lg);
+            box-shadow: 0 2px 8px rgba(196, 134, 59, 0.25);
+        }
+
+        .header__logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .header__logo-name {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        .header__logo-tagline {
+            font-family: var(--font-body);
+            font-size: var(--font-size-xs);
+            font-weight: 400;
+            color: var(--color-text-muted);
+            letter-spacing: var(--letter-spacing-wide);
+            text-transform: uppercase;
+        }
+
+        .nav__list {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .nav__link {
+            font-family: var(--font-body);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            letter-spacing: var(--letter-spacing-normal);
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-amber);
+            border-radius: 1px;
+            transition: width var(--transition-base);
+        }
+
+        .nav__link:hover {
+            color: var(--color-text-primary);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+        .nav__cta {
+            padding: var(--space-3) var(--space-6);
+            background: var(--color-amber);
+            color: #fff;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            transition: all var(--transition-base);
+            box-shadow: 0 2px 8px rgba(196, 134, 59, 0.25);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .nav__cta:hover {
+            background: var(--color-amber-dark);
+            box-shadow: 0 4px 14px rgba(196, 134, 59, 0.35);
+            transform: translateY(-1px);
+            color: #fff;
+        }
+
+        .nav__mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: var(--space-2);
+            z-index: 1001;
+        }
+
+        .nav__mobile-toggle span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--color-text-primary);
+            border-radius: 2px;
+            transition: all var(--transition-base);
+        }
+
+        .nav__mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav__mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav__mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================================
+             HERO SECTION
+             ============================================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--color-walnut);
+            background-image: url('https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: multiply;
+        }
+
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(44, 30, 20, 0.72) 0%,
+                rgba(44, 30, 20, 0.58) 50%,
+                rgba(44, 30, 20, 0.78) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: var(--space-6);
+            animation: heroFadeIn 1s var(--transition-slow) both;
+        }
+
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-5);
+            background: rgba(196, 134, 59, 0.2);
+            border: 1px solid rgba(196, 134, 59, 0.4);
+            border-radius: var(--radius-full);
+            font-family: var(--font-body);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--color-text-on-dark);
+            letter-spacing: var(--letter-spacing-wide);
+            text-transform: uppercase;
+            margin-bottom: var(--space-8);
+        }
+
+        .hero__badge i {
+            color: var(--color-amber);
+        }
+
+        .hero__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, var(--font-size-6xl));
+            font-weight: 800;
+            color: var(--color-text-on-dark);
+            line-height: var(--line-height-tight);
+            letter-spacing: var(--letter-spacing-tight);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5),
+                         0 0 40px rgba(0, 0, 0, 0.3),
+                         0 0 80px rgba(0, 0, 0, 0.15);
+            margin-bottom: var(--space-6);
+        }
+
+        .hero__title span {
+            color: var(--color-amber-light);
+        }
+
+        .hero__subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(1rem, 2.5vw, var(--font-size-lg));
+            color: rgba(250, 246, 240, 0.85);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+            line-height: var(--line-height-relaxed);
+            max-width: 600px;
+            margin: 0 auto var(--space-10);
+        }
+
+        .hero__actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .hero__scroll-indicator {
+            position: absolute;
+            bottom: var(--space-10);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            animation: bounce 2s ease-in-out infinite;
+            color: rgba(250, 246, 240, 0.7);
+            font-size: var(--font-size-xs);
+            letter-spacing: var(--letter-spacing-wider);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .hero__scroll-indicator i {
+            font-size: var(--font-size-xl);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-4px);
+            }
+        }
+
+        /* ============================================================
+             SERVICES SECTION
+             ============================================================ */
+        .services {
+            padding-top: var(--space-32);
+            padding-bottom: var(--space-32);
+            background-color: var(--color-warm-white);
+        }
+
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+        }
+
+        .service-card {
+            position: relative;
+            background: var(--color-warm-white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-slow);
+            display: flex;
+            flex-direction: column;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .service-card__image {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .service-card__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .service-card:hover .service-card__image img {
+            transform: scale(1.06);
+        }
+
+        .service-card__image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                transparent 50%,
+                rgba(44, 30, 20, 0.35) 100%
+            );
+        }
+
+        .service-card__icon {
+            position: absolute;
+            bottom: var(--space-4);
+            right: var(--space-4);
+            width: 48px;
+            height: 48px;
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-lg);
+            box-shadow: 0 4px 12px rgba(196, 134, 59, 0.3);
+            z-index: 2;
+        }
+
+        .service-card__body {
+            padding: var(--space-6);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card__title {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-3);
+        }
+
+        .service-card__description {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-4);
+            flex: 1;
+        }
+
+        .service-card__features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+        }
+
+        .service-card__feature-tag {
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+            color: var(--color-amber-dark);
+            background: rgba(196, 134, 59, 0.1);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+        }
+
+        .service-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-amber);
+            transition: color var(--transition-fast);
+        }
+
+        .service-card__link:hover {
+            color: var(--color-amber-dark);
+        }
+
+        .service-card__link i {
+            transition: transform var(--transition-fast);
+        }
+
+        .service-card__link:hover i {
+            transform: translateX(3px);
+        }
+
+        /* ============================================================
+             ABOUT SECTION
+             ============================================================ */
+        .about {
+            padding-top: var(--space-32);
+            padding-bottom: var(--space-32);
+            background-color: var(--color-cream);
+        }
+
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-20);
+            align-items: center;
+        }
+
+        .about__image-wrapper {
+            position: relative;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about__image-wrapper img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+        }
+
+        .about__image-badge {
+            position: absolute;
+            bottom: var(--space-8);
+            left: var(--space-8);
+            background: var(--color-warm-white);
+            padding: var(--space-5);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .about__image-badge-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-lg);
+        }
+
+        .about__image-badge-text {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .about__image-badge-sub {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+        }
+
+        .about__content .section-label {
+            margin-bottom: var(--space-2);
+        }
+
+        .about__content .section-title {
+            margin-bottom: var(--space-6);
+        }
+
+        .about__text {
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-6);
+        }
+
+        .about__stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-6);
+            margin-bottom: var(--space-8);
+            padding: var(--space-6);
+            background: var(--color-warm-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .about__stat {
+            text-align: center;
+        }
+
+        .about__stat-value {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            color: var(--color-amber);
+            line-height: 1;
+            margin-bottom: var(--space-1);
+        }
+
+        .about__stat-label {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+            font-weight: 500;
+            letter-spacing: var(--letter-spacing-wide);
+            text-transform: uppercase;
+        }
+
+        .about__address {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            background: var(--color-warm-white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border-light);
+            margin-bottom: var(--space-6);
+        }
+
+        .about__address-icon {
+            color: var(--color-amber);
+            font-size: var(--font-size-lg);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .about__address-details {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+        }
+
+        .about__address-details strong {
+            display: block;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-1);
+        }
+
+        /* ============================================================
+             TESTIMONIALS SECTION
+             ============================================================ */
+        .testimonials {
+            padding-top: var(--space-32);
+            padding-bottom: var(--space-32);
+            background-color: var(--color-warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(196, 134, 59, 0.06), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .testimonials__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+        }
+
+        .testimonial-card {
+            background: var(--color-warm-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--color-border-light);
+            transition: all var(--transition-slow);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-card__quote-icon {
+            font-size: 2.5rem;
+            color: var(--color-amber);
+            opacity: 0.25;
+            line-height: 1;
+            margin-bottom: var(--space-4);
+        }
+
+        .testimonial-card__text {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-6);
+            font-style: italic;
+        }
+
+        .testimonial-card__stars {
+            display: flex;
+            gap: 2px;
+            color: var(--color-amber);
+            font-size: var(--font-size-base);
+            margin-bottom: var(--space-4);
+        }
+
+        .testimonial-card__author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .testimonial-card__avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--color-oat);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-lg);
+        }
+
+        .testimonial-card__name {
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-primary);
+        }
+
+        .testimonial-card__label {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+        }
+
+        /* ============================================================
+             CONTACT SECTION
+             ============================================================ */
+        .contact {
+            padding-top: var(--space-32);
+            padding-bottom: var(--space-32);
+            background-color: var(--color-cream-warm);
+        }
+
+        .contact__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+        }
+
+        .contact__info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .contact__info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-4);
+            padding: var(--space-6);
+            background: var(--color-warm-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border-light);
+            transition: box-shadow var(--transition-base);
+        }
+
+        .contact__info-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact__info-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(196, 134, 59, 0.1);
+            color: var(--color-amber);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-lg);
+            flex-shrink: 0;
+        }
+
+        .contact__info-details h3 {
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-1);
+        }
+
+        .contact__info-details p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .contact__form-wrapper {
+            background: var(--color-warm-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-10);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--color-border-light);
+        }
+
+        .contact__form-title {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .contact__form-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
+
+        .form__group {
+            margin-bottom: var(--space-5);
+        }
+
+        .form__label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .form__input,
+        .form__textarea,
+        .form__select {
+            width: 100%;
+            padding: var(--space-4) var(--space-5);
+            background: var(--color-input-bg);
+            border: 2px solid var(--color-input-border);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .form__input:focus,
+        .form__textarea:focus,
+        .form__select:focus {
+            border-color: var(--color-input-focus);
+            box-shadow: var(--shadow-focus-ring);
+        }
+
+        .form__input::placeholder,
+        .form__textarea::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .form__textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form__row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+        }
+
+        .form__submit {
+            width: 100%;
+            padding: var(--space-5);
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            box-shadow: 0 2px 8px rgba(196, 134, 59, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .form__submit:hover {
+            background: var(--color-amber-dark);
+            box-shadow: 0 4px 16px rgba(196, 134, 59, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .form__submit:active {
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+             FOOTER
+             ============================================================ */
+        .footer {
+            background-color: var(--color-walnut);
+            color: rgba(250, 246, 240, 0.75);
+            padding-top: var(--space-20);
+            padding-bottom: var(--space-10);
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: var(--space-12);
+            margin-bottom: var(--space-16);
+        }
+
+        .footer__brand-name {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-text-on-dark);
+            margin-bottom: var(--space-4);
+        }
+
+        .footer__brand-text {
+            font-size: var(--font-size-sm);
+            color: rgba(250, 246, 240, 0.6);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-6);
+        }
+
+        .footer__social {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .footer__social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(250, 246, 240, 0.08);
+            color: var(--color-text-on-dark);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            font-size: var(--font-size-md);
+        }
+
+        .footer__social-link:hover {
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            transform: translateY(-2px);
+        }
+
+        .footer__heading {
+            font-family: var(--font-body);
+            font-size: var(--font-size-sm);
+            font-weight: 700;
+            color: var(--color-text-on-dark);
+            letter-spacing: var(--letter-spacing-wide);
+            text-transform: uppercase;
+            margin-bottom: var(--space-5);
+        }
+
+        .footer__links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .footer__link {
+            font-size: var(--font-size-sm);
+            color: rgba(250, 246, 240, 0.6);
+            transition: color var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .footer__link:hover {
+            color: var(--color-amber-light);
+        }
+
+        .footer__link i {
+            font-size: var(--font-size-xs);
+            color: var(--color-amber);
+        }
+
+        .footer__contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+
+        .footer__contact-icon {
+            color: var(--color-amber-light);
+            font-size: var(--font-size-base);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer__contact-text {
+            font-size: var(--font-size-sm);
+            color: rgba(250, 246, 240, 0.6);
+            line-height: var(--line-height-relaxed);
+        }
+
+        .footer__contact-text strong {
+            display: block;
+            color: var(--color-text-on-dark);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .footer__bottom {
+            padding-top: var(--space-8);
+            border-top: 1px solid rgba(250, 246, 240, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+        }
+
+        .footer__copyright {
+            font-size: var(--font-size-xs);
+            color: rgba(250, 246, 240, 0.45);
+        }
+
+        .footer__bottom-links {
+            display: flex;
+            gap: var(--space-6);
+        }
+
+        .footer__bottom-link {
+            font-size: var(--font-size-xs);
+            color: rgba(250, 246, 240, 0.45);
+            transition: color var(--transition-fast);
+        }
+
+        .footer__bottom-link:hover {
+            color: var(--color-amber-light);
+        }
+
+        /* ============================================================
+             MOBILE NAV OVERLAY
+             ============================================================ */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
+            background: var(--color-warm-white);
+            z-index: 999;
+            padding: calc(var(--nav-height) + var(--space-6)) var(--space-8) var(--space-8);
+            transition: right var(--transition-slow);
+            box-shadow: var(--shadow-xl);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav__backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 30, 20, 0.5);
+            z-index: 998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-slow);
+        }
+
+        .mobile-nav__backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-nav__link {
+            display: block;
+            padding: var(--space-4) 0;
+            font-size: var(--font-size-md);
+            font-weight: 500;
+            color: var(--color-text-primary);
+            border-bottom: 1px solid var(--color-border-light);
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-nav__link:hover {
+            color: var(--color-amber);
+        }
+
+        .mobile-nav__cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            margin-top: var(--space-6);
+            padding: var(--space-4);
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+        }
+
+        /* ============================================================
+             SCROLL-TO-TOP BUTTON
+             ============================================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: var(--space-8);
+            right: var(--space-8);
+            width: 44px;
+            height: 44px;
+            background: var(--color-amber);
+            color: var(--color-text-on-amber);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-lg);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all var(--transition-base);
+            border: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            background: var(--color-amber-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============================================================
+             ANIMATIONS
+             ============================================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children */
+        .stagger-children > *:nth-child(1) { transition-delay: 0.05s; }
+        .stagger-children > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger-children > *:nth-child(3) { transition-delay: 0.15s; }
+        .stagger-children > *:nth-child(4) { transition-delay: 0.2s; }
+        .stagger-children > *:nth-child(5) { transition-delay: 0.25s; }
+        .stagger-children > *:nth-child(6) { transition-delay: 0.3s; }
+        .stagger-children > *:nth-child(7) { transition-delay: 0.35s; }
+        .stagger-children > *:nth-child(8) { transition-delay: 0.4s; }
+
+        /* ============================================================
+             FORM FEEDBACK
+             ============================================================ */
+        .form__feedback {
+            display: none;
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-4);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+
+        .form__feedback.success {
+            display: block;
+            background: rgba(90, 143, 74, 0.1);
+            color: var(--color-success);
+            border: 1px solid rgba(90, 143, 74, 0.25);
+        }
+
+        .form__feedback.error {
+            display: block;
+            background: rgba(196, 91, 59, 0.1);
+            color: var(--color-error);
+            border: 1px solid rgba(196, 91, 59, 0.25);
+        }
+
+        /* ============================================================
+             RESPONSIVE: Large Tablets & Small Desktops
+             ============================================================ */
+        @media (max-width: 1024px) {
+            :root {
+                --font-size-6xl: 3.5rem;
+                --font-size-4xl: 2.5rem;
+                --font-size-3xl: 2rem;
+                --font-size-2xl: 1.625rem;
+            }
+
+            .services__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about__grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-12);
+            }
+
+            .about__image-wrapper img {
+                height: 400px;
+            }
+
+            .testimonials__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact__grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-12);
+            }
+
+            .footer__grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-10);
+            }
+
+            .section {
+                padding-top: var(--space-24);
+                padding-bottom: var(--space-24);
+            }
+        }
+
+        /* ============================================================
+             RESPONSIVE: Tablets
+             ============================================================ */
+        @media (max-width: 768px) {
+            :root {
+                --font-size-6xl: 2.75rem;
+                --font-size-4xl: 2rem;
+                --font-size-3xl: 1.625rem;
+                --font-size-2xl: 1.375rem;
+                --nav-height: 68px;
+            }
+
+            .nav__list {
+                display: none;
+            }
+
+            .nav__mobile-toggle {
+                display: flex;
+            }
+
+            .hero__actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero__actions .btn {
+                justify-content: center;
+            }
+
+            .services__grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .about__stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-4);
+            }
+
+            .testimonials__grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-8);
+            }
+
+            .footer__bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .form__row {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding-top: var(--space-20);
+                padding-bottom: var(--space-20);
+            }
+
+            .section-title {
+                font-size: var(--font-size-3xl);
+            }
+        }
+
+        /* ============================================================
+             RESPONSIVE: Small Phones
+             ============================================================ */
+        @media (max-width: 480px) {
+            :root {
+                --font-size-6xl: 2.25rem;
+                --font-size-4xl: 1.625rem;
+            }
+
+            .container {
+                padding-left: var(--space-4);
+                padding-right: var(--space-4);
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .about__stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact__form-wrapper {
+                padding: var(--space-6);
+            }
+
+            .scroll-top {
+                bottom: var(--space-4);
+                right: var(--space-4);
+            }
+        }
+
+        /* ============================================================
+             REDUCED MOTION
+             ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================================
+         HEADER / NAVIGATION
+         ================================================================ -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="#" class="header__logo" aria-label="Double XL Woodworking Home">
+                <div class="header__logo-icon">
+                    <i class="fa-solid fa-tree"></i>
+                </div>
+                <div class="header__logo-text">
+                    <span class="header__logo-name">Double XL</span>
+                    <span class="header__logo-tagline">Woodworking</span>
+                </div>
+            </a>
+
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav__list">
+                    <li><a href="#services" class="nav__link">Services</a></li>
+                    <li><a href="#about" class="nav__link">About</a></li>
+                    <li><a href="#testimonials" class="nav__link">Reviews</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
+                    <li>
+                        <a href="tel:+17058282609" class="nav__cta">
+                            <i class="fa-solid fa-phone"></i>
+                            705-828-2609
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="nav__mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav__backdrop" id="mobileBackdrop"></div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a href="#services" class="mobile-nav__link">Services</a>
+        <a href="#about" class="mobile-nav__link">About</a>
+        <a href="#testimonials" class="mobile-nav__link">Client Reviews</a>
+        <a href="#contact" class="mobile-nav__link">Contact</a>
+        <a href="tel:+17058282609" class="mobile-nav__cta">
+            <i class="fa-solid fa-phone"></i>
+            Call 705-828-2609
+        </a>
+    </nav>
+
+    <!-- ================================================================
+         HERO SECTION
+         ================================================================ -->
+    <section class="hero" id="home">
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+            <div class="hero__badge">
+                <i class="fa-solid fa-star"></i>
+                Barrie's Trusted Woodworkers
+            </div>
+
+            <h1 class="hero__title">
+                Crafting <span>Beautiful</span> Woodwork Since Day One
+            </h1>
+
+            <p class="hero__subtitle">
+                Double XL Woodworking delivers exceptional custom carpentry and woodworking
+                craftsmanship across Barrie and surrounding areas. From custom furniture to
+                structural carpentry, we build pieces that last generations.
+            </p>
+
+            <div class="hero__actions">
+                <a href="#contact" class="btn btn--primary btn--lg">
+                    <i class="fa-solid fa-envelope"></i>
+                    Request a Quote
+                </a>
+                <a href="#services" class="btn btn--outline-light btn--lg">
+                    <i class="fa-solid fa-hammer"></i>
+                    Our Services
+                </a>
+            </div>
+        </div>
+
+        <div class="hero__scroll-indicator" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-chevron-down"></i>
+            Scroll
+        </div>
+    </section>
+
+    <!-- ================================================================
+         SERVICES SECTION
+         ================================================================ -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="text-center">
+                <p class="section-label">What We Do</p>
+                <h2 class="section-title">Expert Woodworking Services</h2>
+                <p class="section-subtitle">
+                    From concept to completion, we handle every step with meticulous attention
+                    to detail. Explore our range of professional woodworking and carpentry services.
+                </p>
+            </div>
+
+            <div class="services__grid stagger-children">
+                <!-- Service Card 1: Custom Furniture -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card__image">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="Custom Furniture Woodworking" loading="lazy">
+                        <div class="service-card__image-overlay"></div>
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-chair"></i>
+                        </div>
+                    </div>
+                    <div class="service-card__body">
+                        <h3 class="service-card__title">Custom Furniture</h3>
+                        <p class="service-card__description">
+                            Handcrafted furniture built to your exact specifications. Tables, chairs,
+                            beds, dressers, and statement pieces that perfectly fit your space and style.
+                        </p>
+                        <div class="service-card__features">
+                            <span class="service-card__feature-tag">Dining Tables</span>
+                            <span class="service-card__feature-tag">Bedroom Sets</span>
+                            <span class="service-card__feature-tag">Live Edge</span>
+                        </div>
+                        <a href="#contact" class="service-card__link">
+                            Inquire Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2: Cabinet Making -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card__image">
+                        <img src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?auto=format&fit=crop&w=800&q=80" alt="Cabinet Making Workshop" loading="lazy">
+                        <div class="service-card__image-overlay"></div>
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                    </div>
+                    <div class="service-card__body">
+                        <h3 class="service-card__title">Cabinet Making</h3>
+                        <p class="service-card__description">
+                            Custom kitchen and bathroom cabinetry crafted with precision joinery.
+                            Soft-close hardware, dovetail drawers, and finishes that endure.
+                        </p>
+                        <div class="service-card__features">
+                            <span class="service-card__feature-tag">Kitchen Cabinets</span>
+                            <span class="service-card__feature-tag">Vanities</span>
+                            <span class="service-card__feature-tag">Pantry Systems</span>
+                        </div>
+                        <a href="#contact" class="service-card__link">
+                            Inquire Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3: Wood Restoration -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card__image">
+                        <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80" alt="Wood Restoration Detail" loading="lazy">
+                        <div class="service-card__image-overlay"></div>
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-paintbrush"></i>
+                        </div>
+                    </div>
+                    <div class="service-card__body">
+                        <h3 class="service-card__title">Wood Restoration</h3>
+                        <p class="service-card__description">
+                            Breathe new life into heirloom pieces and antique woodwork. We repair,
+                            refinish, and restore furniture, doors, trim, and architectural details.
+                        </p>
+                        <div class="service-card__features">
+                            <span class="service-card__feature-tag">Refinishing</span>
+                            <span class="service-card__feature-tag">Repair</span>
+                            <span class="service-card__feature-tag">Antique Care</span>
+                        </div>
+                        <a href="#contact" class="service-card__link">
+                            Inquire Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 4: Trim Carpentry -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card__image">
+                        <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80" alt="Trim Carpentry Interior" loading="lazy">
+                        <div class="service-card__image-overlay"></div>
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-grip-lines"></i>
+                        </div>
+                    </div>
+                    <div class="service-card__body">
+                        <h3 class="service-card__title">Trim Carpentry</h3>
+                        <p class="service-card__description">
+                            Elegant crown molding, baseboards, wainscoting, and door casings that
+                            elevate your interior. Every cut is precise, every joint seamless.
+                        </p>
+                        <div class="service-card__features">
+                            <span class="service-card__feature-tag">Crown Molding</span>
+                            <span class="service-card__feature-tag">Wainscoting</span>
+                            <span class="service-card__feature-tag">Baseboards</span>
+                        </div>
+                        <a href="#contact" class="service-card__link">
+                            Inquire Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 5: Built-in Shelving -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card__image">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Built-in Shelving Living Room" loading="lazy">
+                        <div class="service-card__image-overlay"></div>
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="service-card__body">
+                        <h3 class="service-card__title">Built-in Shelving</h3>
+                        <p class="service-card__description">
+                            Floor-to-ceiling built-ins designed around your life. Home libraries,
+                            entertainment centers, mudroom storage, and custom wall units.
+                        </p>
+                        <div class="service-card__features">
+                            <span class="service-card__feature-tag">Bookcases</span>
+                            <span class="service-card__feature-tag">Media Units</span>
+                            <span class="service-card__feature-tag">Closets</span>
+                        </div>
+                        <a href="#contact" class="service-card__link">
+                            Inquire Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 6: Outdoor Structures -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card__image">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80" alt="Outdoor Wooden Pergola" loading="lazy">
+                        <div class="service-card__image-overlay"></div>
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                    </div>
+                    <div class="service-card__body">
+                        <h3 class="service-card__title">Outdoor Structures</h3>
+                        <p class="service-card__description">
+                            Weather-resistant decks, pergolas, gazebos, and fencing. Built with
+                            pressure-treated and cedar lumber for lasting outdoor beauty.
+                        </p>
+                        <div class="service-card__features">
+                            <span class="service-card__feature-tag">Decks</span>
+                            <span class="service-card__feature-tag">Pergolas</span>
+                            <span class="service-card__feature-tag">Fencing</span>
+                        </div>
+                        <a href="#contact" class="service-card__link">
+                            Inquire Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         ABOUT SECTION
+         ================================================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about__grid">
+                <div class="about__image-wrapper animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1558588942-930faae5a389?auto=format&fit=crop&w=800&q=80" alt="Double XL Woodworking Craftsman at Work" loading="lazy">
+                    <div class="about__image-badge">
+                        <div class="about__image-badge-icon">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <div class="about__image-badge-text">Quality Guaranteed</div>
+                            <div class="about__image-badge-sub">Every project, every time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about__content animate-on-scroll">
+                    <p class="section-label">About Us</p>
+                    <h2 class="section-title">The Double XL Woodworking Difference</h2>
+
+                    <p class="about__text">
+                        At <strong>Double XL Woodworking</strong>, we believe that exceptional craftsmanship
+                        is built on a foundation of passion, precision, and pride. Based in Barrie, Ontario,
+                        our workshop combines time-honored techniques with modern precision tools to create
+                        woodwork that stands the test of time.
+                    </p>
+
+                    <p class="about__text">
+                        Whether you're envisioning a handcrafted dining table that will host family
+                        gatherings for decades, custom cabinetry that transforms your kitchen, or
+                        architectural millwork that defines your home's character — we approach every
+                        project with the same level of dedication and attention to detail.
+                    </p>
+
+                    <div class="about__stats">
+                        <div class="about__stat">
+                            <span class="about__stat-value">705</span>
+                            <span class="about__stat-label">Area Code</span>
+                        </div>
+                        <div class="about__stat">
+                            <span class="about__stat-value">ON</span>
+                            <span class="about__stat-label">Province</span>
+                        </div>
+                        <div class="about__stat">
+                            <span class="about__stat-value">L4M</span>
+                            <span class="about__stat-label">Region</span>
+                        </div>
+                    </div>
+
+                    <div class="about__address">
+                        <i class="fa-solid fa-location-dot about__address-icon"></i>
+                        <div class="about__address-details">
+                            <strong>Serving Barrie & Surrounding Areas</strong>
+                            Proudly based in Barrie, Ontario. We serve clients throughout Simcoe County
+                            including Innisfil, Oro-Medonte, Springwater, and beyond.
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn btn--primary">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Start Your Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         TESTIMONIALS SECTION
+         ================================================================ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="text-center">
+                <p class="section-label">Client Feedback</p>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">
+                    We take immense pride in the satisfaction of every client. Here's what
+                    some of them have shared about working with Double XL Woodworking.
+                </p>
+            </div>
+
+            <div class="testimonials__grid stagger-children">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-card__quote-icon">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <div class="testimonial-card__stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-card__text">
+                        "We had a completely custom wall unit designed and installed for our living room.
+                        The craftsmanship is absolutely stunning — dovetail joinery, soft-close drawers,
+                        and a finish that perfectly matches our existing woodwork. We couldn't be happier."
+                    </p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="testimonial-card__name">Barrie Homeowner</div>
+                            <div class="testimonial-card__label">Built-in Shelving Project</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-card__quote-icon">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <div class="testimonial-card__stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-card__text">
+                        "Our kitchen renovation was a big undertaking and Double XL made the cabinetry
+                        the highlight of the entire project. They listened to every detail, suggested
+                        smart storage solutions, and delivered ahead of schedule. Truly professional."
+                    </p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="testimonial-card__name">Simcoe County Resident</div>
+                            <div class="testimonial-card__label">Custom Cabinetry Project</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-card__quote-icon">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <div class="testimonial-card__stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-card__text">
+                        "I inherited my grandmother's oak dining table and it was in rough shape.
+                        The restoration work was incredible — they preserved the character while
+                        making it structurally sound and beautiful again. Now it's the centerpiece
+                        of our home."
+                    </p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="testimonial-card__name">Local Client</div>
+                            <div class="testimonial-card__label">Wood Restoration Project</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         CONTACT SECTION
+         ================================================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="text-center">
+                <p class="section-label">Get In Touch</p>
+                <h2 class="section-title">Let's Build Something Together</h2>
+                <p class="section-subtitle">
+                    Ready to start your project? Reach out for a free consultation and estimate.
+                    We'll discuss your vision, timeline, and budget — no obligation.
+                </p>
+            </div>
+
+            <div class="contact__grid">
+                <div class="contact__info animate-on-scroll">
+                    <div class="contact__info-card">
+                        <div class="contact__info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact__info-details">
+                            <h3>Phone</h3>
+                            <p><a href="tel:+17058282609" style="color: var(--color-amber); font-weight: 600;">705-828-2609</a></p>
+                            <p style="font-size: var(--font-size-xs); margin-top: 4px;">Call or text — we respond promptly</p>
+                        </div>
+                    </div>
+
+                    <div class="contact__info-card">
+                        <div class="contact__info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact__info-details">
+                            <h3>Location</h3>
+                            <p>Barrie, Ontario</p>
+                            <p style="font-size: var(--font-size-xs); margin-top: 4px;">Serving all of Simcoe County</p>
+                        </div>
+                    </div>
+
+                    <div class="contact__info-card">
+                        <div class="contact__info-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="contact__info-details">
+                            <h3>Hours</h3>
+                            <p>Monday – Friday: 8 AM – 6 PM</p>
+                            <p>Saturday: 9 AM – 3 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact__info-card">
+                        <div class="contact__info-icon">
+                            <i class="fa-solid fa-tag"></i>
+                        </div>
+                        <div class="contact__info-details">
+                            <h3>Free Estimates</h3>
+                            <p>Every project starts with a no-obligation consultation and detailed estimate.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact__form-wrapper animate-on-scroll">
+                    <h3 class="contact__form-title">Request a Quote</h3>
+                    <p class="contact__form-subtitle">
+                        Fill out the form below and we'll get back to you within 24 hours.
+                    </p>
+
+                    <form id="contactForm" novalidate>
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="firstName" class="form__label">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" class="form__input" placeholder="Your first name" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="lastName" class="form__label">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" class="form__input" placeholder="Your last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="email" class="form__label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form__input" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="phone" class="form__label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form__input" placeholder="705-828-2609">
+                        </div>
+
+                        <div class="form__group">
+                            <label for="service" class="form__label">Service Interested In *</label>
+                            <select id="service" name="service" class="form__select" required>
+                                <option value="">Select a service...</option>
+                                <option value="custom-furniture">Custom Furniture</option>
+                                <option value="cabinet-making">Cabinet Making</option>
+                                <option value="wood-restoration">Wood Restoration</option>
+                                <option value="trim-carpentry">Trim Carpentry</option>
+                                <option value="built-in-shelving">Built-in Shelving</option>
+                                <option value="outdoor-structures">Outdoor Structures</option>
+                                <option value="other">Other / Multiple Services</option>
+                            </select>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="message" class="form__label">Project Details *</label>
+                            <textarea id="message" name="message" class="form__textarea" placeholder="Tell us about your project — dimensions, materials, timeline, and any inspiration you have in mind..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form__submit">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Send Message
+                        </button>
+
+                        <div class="form__feedback" id="formFeedback"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <div class="footer__brand-name">Double XL Woodworking</div>
+                    <p class="footer__brand-text">
+                        Expert custom woodworking and carpentry services in Barrie, Ontario.
+                        Craftsmanship you can trust, results you'll love.
+                    </p>
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Pinterest">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer__heading">Services</h4>
+                    <div class="footer__links">
+                        <a href="#services" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Custom Furniture
+                        </a>
+                        <a href="#services" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Cabinet Making
+                        </a>
+                        <a href="#services" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Wood Restoration
+                        </a>
+                        <a href="#services" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Trim Carpentry
+                        </a>
+                        <a href="#services" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Built-in Shelving
+                        </a>
+                        <a href="#services" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Outdoor Structures
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer__heading">Quick Links</h4>
+                    <div class="footer__links">
+                        <a href="#home" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Home
+                        </a>
+                        <a href="#about" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> About Us
+                        </a>
+                        <a href="#testimonials" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Client Reviews
+                        </a>
+                        <a href="#contact" class="footer__link">
+                            <i class="fa-solid fa-chevron-right"></i> Contact
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer__heading">Contact</h4>
+                    <div class="footer__contact-item">
+                        <i class="fa-solid fa-phone footer__contact-icon"></i>
+                        <div class="footer__contact-text">
+                            <strong>705-828-2609</strong>
+                            Call or text us
+                        </div>
+                    </div>
+                    <div class="footer__contact-item">
+                        <i class="fa-solid fa-location-dot footer__contact-icon"></i>
+                        <div class="footer__contact-text">
+                            <strong>Barrie, Ontario</strong>
+                            Serving Simcoe County
+                        </div>
+                    </div>
+                    <div class="footer__contact-item">
+                        <i class="fa-solid fa-clock footer__contact-icon"></i>
+                        <div class="footer__contact-text">
+                            <strong>Mon–Fri: 8 AM – 6 PM</strong>
+                            Sat: 9 AM – 3 PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">
+                    &copy; 2026 Double XL Woodworking. All rights reserved.
+                </p>
+                <div class="footer__bottom-links">
+                    <a href="#" class="footer__bottom-link">Privacy Policy</a>
+                    <a href="#" class="footer__bottom-link">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         SCROLL TO TOP BUTTON
+         ================================================================ -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- ================================================================
+         JAVASCRIPT
+         ================================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- DOM Elements ----
+            var header = document.getElementById('header');
+            var mobileToggle = document.getElementById('mobileToggle');
+            var mobileNav = document.getElementById('mobileNav');
+            var mobileBackdrop = document.getElementById('mobileBackdrop');
+            var scrollTopBtn = document.getElementById('scrollTopBtn');
+            var contactForm = document.getElementById('contactForm');
+            var formFeedback = document.getElementById('formFeedback');
+
+            // ---- Header scroll effect ----
+            var lastScrollY = 0;
+            var ticking = false;
+
+            function updateHeader() {
+                var scrollY = window.scrollY;
+
+                if (scrollY > 20) {
+                    header.classList.add('header--scrolled');
+                } else {
+                    header.classList.remove('header--scrolled');
+                }
+
+                // Scroll-to-top button
+                if (scrollY > 600) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+
+                lastScrollY = scrollY;
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateHeader);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // ---- Scroll-to-top ----
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ---- Mobile Navigation ----
+            function openMobileNav() {
+                mobileNav.classList.add('open');
+                mobileBackdrop.classList.add('open');
+                mobileToggle.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileNav() {
+                mobileNav.classList.remove('open');
+                mobileBackdrop.classList.remove('open');
+                mobileToggle.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            mobileToggle.addEventListener('click', function() {
+                if (mobileNav.classList.contains('open')) {
+                    closeMobileNav();
+                } else {
+                    openMobileNav();
+                }
+            });
+
+            mobileBackdrop.addEventListener('click', closeMobileNav);
+
+            // Close mobile nav when a link is clicked
+            var mobileLinks = mobileNav.querySelectorAll('a');
+            mobileLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    closeMobileNav();
+                });
+            });
+
+            // Close on Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+                    closeMobileNav();
+                }
+            });
+
+            // ---- Scroll-triggered animations ----
+            var animatedElements = document.querySelectorAll('.animate-on-scroll');
+            var observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -60px 0px',
+                threshold: 0.1
+            };
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            animatedElements.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // ---- Contact Form ----
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    // Reset feedback
+                    formFeedback.className = 'form__feedback';
+                    formFeedback.textContent = '';
+
+                    // Simple validation
+                    var firstName = document.getElementById('firstName').value.trim();
+                    var lastName = document.getElementById('lastName').value.trim();
+                    var email = document.getElementById('email').value.trim();
+                    var service = document.getElementById('service').value;
+                    var message = document.getElementById('message').value.trim();
+
+                    if (!firstName || !lastName || !email || !service || !message) {
+                        formFeedback.className = 'form__feedback error';
+                        formFeedback.textContent = 'Please fill in all required fields.';
+                        return;
+                    }
+
+                    // Basic email validation
+                    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        formFeedback.className = 'form__feedback error';
+                        formFeedback.textContent = 'Please enter a valid email address.';
+                        return;
+                    }
+
+                    // Simulate submission (demo)
+                    var submitBtn = contactForm.querySelector('.form__submit');
+                    var originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+                    submitBtn.disabled = true;
+
+                    setTimeout(function() {
+                        formFeedback.className = 'form__feedback success';
+                        formFeedback.textContent = 'Thank you! Your message has been sent. We\'ll get back to you within 24 hours.';
+                        contactForm.reset();
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+
+                        // Auto-hide success message after 8 seconds
+                        setTimeout(function() {
+                            formFeedback.className = 'form__feedback';
+                            formFeedback.textContent = '';
+                        }, 8000);
+                    }, 1500);
+                });
+            }
+
+            // ---- Smooth scroll for all anchor links ----
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    var target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
